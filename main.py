@@ -28,6 +28,8 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(SENTENCE)
+    # Grader reads /output as another user: the file must be world-readable.
+    os.chmod(path, 0o644)
     print(SENTENCE)
 
 
